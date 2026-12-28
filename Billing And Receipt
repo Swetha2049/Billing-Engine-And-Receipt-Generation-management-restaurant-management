@@ -1,0 +1,41 @@
+#include "restaurant.h"
+
+void calculateBill(Order *order) {
+    auto float sub = 0.0f;
+    auto float disc = 0.0f;
+    auto float gst = 0.0f;
+
+    for (register int i = 0; i < order->itemCount; i++) {
+        sub += order->items[i].qty * order->items[i].unitPrice;
+    }
+
+    if (sub >= DISCOUNT_THRESHOLD) {
+        disc = sub * DISCOUNT_RATE;
+    }
+
+    gst = (sub - disc) * TAX_RATE;
+
+    order->subtotal = sub;
+    order->discount = disc;
+    order->tax = gst;
+    order->finalTotal = (sub - disc) + gst;
+
+    printf("\n================ BILL RECEIPT ================\n");
+    printf("Order ID : #%d\n", order->orderId);
+    printf("Customer : %s (%s)\n", order->customer.name, order->customer.phone);
+    printf("----------------------------------------------\n");
+    printf("%-20s %-6s %-10s %-10s\n", "Item", "Qty", "Price", "Total");
+    for (register int i = 0; i < order->itemCount; i++) {
+        printf("%-20s %-6d %-10.2f %-10.2f\n",
+               order->items[i].itemName,
+               order->items[i].qty,
+               order->items[i].unitPrice,
+               order->items[i].qty * order->items[i].unitPrice);
+    }
+    printf("----------------------------------------------\n");
+    printf("Subtotal  : Rs. %.2f\n", order->subtotal);
+    printf("Discount  : Rs. %.2f\n", order->discount);
+    printf("GST (5%%)  : Rs. %.2f\n", order->tax);
+    printf("NET TOTAL : Rs. %.2f\n", order->finalTotal);
+    printf("==============================================\n");
+}
